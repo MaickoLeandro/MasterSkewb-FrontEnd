@@ -1,17 +1,15 @@
-function integrationPending() {
-  throw new Error(
-    "A integração de métodos, casos e algoritmos ainda não foi configurada para o backend."
+import { apiRequest } from "./api.js";
+
+export function listarMetodos() {
+  return apiRequest("/api/v1/metodos");
+}
+
+export function listarCasos(methodId) {
+  return apiRequest(`/api/v1/metodos/${encodeURIComponent(methodId)}/casos`);
+}
+
+export function listarAlgoritmos(methodId, caseId) {
+  return apiRequest(
+    `/api/v1/metodos/${encodeURIComponent(methodId)}/casos/${encodeURIComponent(caseId)}/algoritmos`
   );
-}
-
-export async function listarMetodos() {
-  integrationPending();
-}
-
-export async function listarCasos() {
-  integrationPending();
-}
-
-export async function listarAlgoritmos() {
-  integrationPending();
 }

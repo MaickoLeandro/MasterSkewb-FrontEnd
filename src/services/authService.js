@@ -1,13 +1,8 @@
-function integrationPending() {
-  throw new Error(
-    "A integração de autenticação ainda não foi configurada para o backend."
-  );
-}
+import { apiRequest } from "./api.js";
 
-export async function fazerLogin() {
-  integrationPending();
-}
-
-export async function fazerCadastro() {
-  integrationPending();
+export function fazerLogin(email, password) {
+  return apiRequest("/api/v1/auth/login", {
+    method: "POST",
+    body: { email, password },
+  });
 }

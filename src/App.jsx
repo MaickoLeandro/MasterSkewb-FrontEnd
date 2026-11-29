@@ -5,7 +5,6 @@ import Home from "./pages/Home.jsx";
 import Praticar from "./pages/Praticar.jsx";
 import Aprender from "./pages/Aprender.jsx";
 import RegistrarCaso from "./pages/RegistrarCaso.jsx";
-import Cadastro from "./pages/Cadastro.jsx";
 
 function App() {
   const [logado, setLogado] = useState(false);
@@ -15,7 +14,6 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Login onLogin={() => setLogado(true)} />} />
-      <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/home" element={protegida(<Home />)} />
       <Route path="/praticar" element={protegida(<Praticar />)} />
       <Route path="/aprender" element={protegida(<Aprender />)} />

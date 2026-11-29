@@ -1,12 +1,11 @@
 
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Logo from "../components/Logo.jsx";
 import CuboSkewb from "../components/CuboSkewb.jsx";
 
 function Login({ onLogin }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
   const [lembrar, setLembrar] = useState(false);
@@ -35,9 +34,6 @@ function Login({ onLogin }) {
       <section className="login-form-area">
         <form className="login-form" onSubmit={handleSubmit}>
           <h2>Faça seu login</h2>
-          {location.state?.mensagem && (
-            <p className="login-sucesso" role="status">{location.state.mensagem}</p>
-          )}
 
           <label htmlFor="usuario">Usuário:</label>
           <input
@@ -75,12 +71,6 @@ function Login({ onLogin }) {
           <button type="submit" className="btn-entrar">
             Entrar
           </button>
-          <p className="login-cadastro">
-            Ainda não tem uma conta?{" "}
-            <button type="button" onClick={() => navigate("/cadastro")}>
-              Criar conta
-            </button>
-          </p>
         </form>
       </section>
 
