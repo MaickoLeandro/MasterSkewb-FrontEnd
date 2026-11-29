@@ -2,7 +2,37 @@ import { useState, useEffect } from "react";
 import MiniCubo from "./MiniCubo.jsx";
 import "./ModalAlgoritmo.css";
 
-const MOVIMENTOS = ["B", "B'", "F", "F'", "R", "R'", "L", "L'", "U", "U'"];
+const MOVIMENTOS = [
+  "B",
+  "B'",
+  "F",
+  "F'",
+  "L",
+  "L'",
+  "R",
+  "R'",
+  "R2",
+  "R2'",
+  "b",
+  "b'",
+  "f",
+  "f'",
+  "l",
+  "l'",
+  "r",
+  "r'",
+  "r2",
+  "r2'",
+  "x",
+  "x'",
+  "x2",
+  "y",
+  "y'",
+  "y2",
+  "z",
+  "z'",
+  "z2",
+];
 
 function ModalAlgoritmo({ algoritmo, onFechar, onSalvar }) {
   const [novo, setNovo] = useState([]);
