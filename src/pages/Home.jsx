@@ -22,6 +22,9 @@ function Home() {
         <button className="inicio-btn inicio-azul" onClick={() => navigate("/praticar")}>
           Praticar
         </button>
+        <button className="inicio-btn inicio-azul" onClick={() => navigate("/registrar-caso")}>
+          Registrar caso
+        </button>
         <button className="inicio-btn inicio-preto">Sobre</button>
       </nav>
 

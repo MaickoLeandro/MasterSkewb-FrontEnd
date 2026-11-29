@@ -1,0 +1,382 @@
+.registrar-caso {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 30%, #303030 0%, #262626 55%, #1e1e1e 100%);
+}
+
+.registrar-lateral {
+  background: #303030;
+  border-right: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+}
+
+.registrar-marca {
+  min-height: 93px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #6366f1;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.registrar-marca .cubo {
+  width: 40px;
+}
+
+.registrar-voltar {
+  margin-top: auto;
+  padding: 1rem;
+  color: #ddd;
+  text-align: left;
+  font-size: 1.1rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid #444;
+}
+
+.registrar-voltar:hover {
+  color: #fff;
+  background: #3a3a3a;
+}
+
+.registrar-conteudo {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.registrar-cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.registrar-cabecalho > p {
+  margin-bottom: 0.5rem;
+  color: #a7a7b5;
+  font-size: 0.9rem;
+}
+
+.registrar-cabecalho h1 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.registrar-cabecalho > span {
+  color: #bcbcbc;
+}
+
+.registrar-formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.72fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.registrar-campos,
+.registrar-previa,
+.registrar-lista {
+  padding: 1.35rem;
+  border: 1px solid #41414a;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.registrar-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.registrar-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #ededf5;
+  font-weight: 700;
+}
+
+.registrar-campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #565660;
+  border-radius: 8px;
+  color: #fff;
+  background: #24242b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.registrar-campo input::placeholder {
+  color: #85858e;
+}
+
+.registrar-ajuda {
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.erro-id {
+  color: #ff9a9a;
+}
+
+.registrar-opcoes {
+  min-width: 0;
+  border: 0;
+}
+
+.registrar-opcoes legend {
+  margin-bottom: 0.55rem;
+  color: #ededf5;
+  font-weight: 700;
+}
+
+.registrar-selecoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.registrar-opcao {
+  position: relative;
+  min-width: 82px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #50505b;
+  border-radius: 8px;
+  color: #d3d3dc;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.registrar-opcao input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.registrar-opcao.selecionada {
+  border-color: #8587ff;
+  color: #fff;
+  background: #454677;
+}
+
+.registrar-opcao:focus-within {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.registrar-salvar {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(180deg, #7779ff, #5658df);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: filter 0.15s;
+}
+
+.registrar-salvar:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.registrar-salvar:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.registrar-mensagem {
+  color: #94e6a1;
+  font-size: 0.9rem;
+}
+
+.registrar-previa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  background: linear-gradient(145deg, rgba(89, 87, 164, 0.16), rgba(255, 255, 255, 0.035));
+}
+
+.registrar-previa-topo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.registrar-previa-topo h2,
+.registrar-lista-titulo h2 {
+  font-size: 1.05rem;
+}
+
+.registrar-previa-topo span,
+.registrar-tag {
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: #dadaff;
+  background: #41416b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.registrar-cubo {
+  width: min(100%, 364px);
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: #f5eeee;
+}
+
+.registrar-cubo svg {
+  width: 100%;
+  height: auto;
+}
+
+.registrar-placeholder .cubo {
+  width: 90px;
+  opacity: 0.45;
+}
+
+.registrar-previa > p {
+  min-height: 1.5em;
+  color: #f3f3f7;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.registrar-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.registrar-tags span {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #55556c;
+  border-radius: 999px;
+  color: #d0d0e6;
+  font-size: 0.8rem;
+}
+
+.registrar-lista {
+  margin-top: 1.5rem;
+}
+
+.registrar-lista-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.registrar-lista-titulo > span {
+  min-width: 24px;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  color: #fff;
+  background: #6366f1;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.registrar-vazio {
+  color: #aaa;
+  font-size: 0.92rem;
+}
+
+.registrar-lista ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.registrar-lista li {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #41414a;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.13);
+}
+
+.registrar-lista li > svg {
+  flex: 0 0 90px;
+  height: 50px;
+  padding: 0.25rem;
+  border-radius: 5px;
+  background: #f5eeee;
+}
+
+.registrar-lista li > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.registrar-lista li > div span {
+  color: #aaa;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 800px) {
+  .registrar-caso {
+    grid-template-columns: 1fr;
+  }
+
+  .registrar-lateral {
+    min-height: 68px;
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid #444;
+  }
+
+  .registrar-marca {
+    min-height: 68px;
+    padding: 0 1rem;
+  }
+
+  .registrar-voltar {
+    margin: 0 0 0 auto;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .registrar-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .registrar-conteudo {
+    padding-top: 1.4rem;
+  }
+
+  .registrar-lista li {
+    flex-wrap: wrap;
+  }
+
+  .registrar-tag {
+    margin-left: auto;
+  }
+}

@@ -14,6 +14,23 @@ const CORNER_BASES = [
 const CENTER_BASE = [0, 1, 2, 3, 4, 5];
 const CORNERS_SLOT_BASE = [0, 1, 2, 3, 4, 5, 6, 7];
 
+export function isValidStateId(id) {
+  const text = String(id);
+  if (text.length > 16 || !/^\d+$/.test(text)) return false;
+
+  const value = BigInt(text);
+  if (value >= 1n << 50n) return false;
+
+  const cornerRankings = Number(value & ((1n << 24n) - 1n));
+  for (let i = 0; i < 8; i++) {
+    if (((cornerRankings >> (i * 3)) & 0b111) > 5) return false;
+  }
+
+  const cornersSlotRank = Number((value >> 24n) & ((1n << 16n) - 1n));
+  const centersRank = Number((value >> 40n) & ((1n << 10n) - 1n));
+  return cornersSlotRank < 40320 && centersRank < 720;
+}
+
 function arrayReconstruct(rank, base) {
   const result = [];
   const queue = [...base];
