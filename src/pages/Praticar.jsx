@@ -1,30 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { randomScrambleForEvent } from "cubing/scramble";
+import "cubing/twisty";
 import "./Praticar.css";
-import Embaralhado from "../data/cuboEmbaralhado.jsx"
-import Parcial from "../data/cuboParcial.jsx"
-
-function gerarEmbaralhamento(qtd = 9) {
-  const movimentos = ["R", "L", "U", "B"];
-  const resultado = [];
-  let anterior = "";
-  while (resultado.length < qtd) {
-    const m = movimentos[Math.floor(Math.random() * movimentos.length)];
-    if (m === anterior) continue;
-    anterior = m;
-    resultado.push(m + (Math.random() < 0.5 ? "'" : ""));
-  }
-  return resultado.join(" ");
-}
-
-const cores = [
-  { nome: "White", valor: 4, cor: "#ffffff" },
-  { nome: "Red", valor: 3, cor: "#ff2a2a" },
-  { nome: "Green", valor: 6, cor: "#18a818" },
-  { nome: "Yellow", valor: 0, cor: "#ffee00" },
-  { nome: "Blue", valor: 5, cor: "#2a4bff" },
-  { nome: "Orange", valor: 5, cor: "#ffa500" },
-];
 
 const dicas = {
   parado: "Pressione e segure a barra de ESPAÇO para preparar",
@@ -35,16 +13,21 @@ const dicas = {
 
 function Praticar() {
   const navigate = useNavigate();
-  const [embaralhamento, setEmbaralhamento] = useState(gerarEmbaralhamento);
+  const [embaralhamento, setEmbaralhamento] = useState("Gerando...");
   const [tempo, setTempo] = useState(0);
   const [estado, setEstado] = useState("parado");
   const [historico, setHistorico] = useState([]);
-  const [fixar, setFixar] = useState(false);
 
   const estadoRef = useRef("parado");
   const inicioRef = useRef(0);
   const holdRef = useRef(null);
   const intervaloRef = useRef(null);
+
+  // Gera um scramble oficial WCA de Skewb
+  async function novoEmbaralhamento() {
+    const scramble = await randomScrambleForEvent("skewb");
+    setEmbaralhamento(scramble.toString());
+  }
 
   function mudarEstado(novo) {
     estadoRef.current = novo;
@@ -52,12 +35,16 @@ function Praticar() {
   }
 
   useEffect(() => {
+    novoEmbaralhamento();
+  }, []);
+
+  useEffect(() => {
     function parar() {
       clearInterval(intervaloRef.current);
       const final = (performance.now() - inicioRef.current) / 1000;
       setTempo(final);
       setHistorico((h) => [final, ...h]);
-      setEmbaralhamento(gerarEmbaralhamento());
+      novoEmbaralhamento(); // Atualiza texto e desenho 2D
       mudarEstado("parado");
     }
 
@@ -107,17 +94,17 @@ function Praticar() {
   return (
     <div className="praticar">
       <header className="praticar-topo">
-        <button className="btn-sair" onClick={() => navigate("/home")}>sair</button>
-        <p className="praticar-embaralhamento" aria-label={`Embaralhamento: ${embaralhamento}`}>
+        <button className="btn-sair" onClick={() => navigate("/home")}>
+          sair
+        </button>
+        <p
+          className="praticar-embaralhamento"
+          aria-label={`Embaralhamento: ${embaralhamento}`}
+        >
           {embaralhamento.split(" ").map((m, i) => (
             <span key={i}>{m}</span>
           ))}
         </p>
-        <select aria-label="Opção" defaultValue="0">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
-            <option key={n}>{n}</option>
-          ))}
-        </select>
       </header>
 
       <main className="praticar-centro">
@@ -144,33 +131,18 @@ function Praticar() {
         )}
       </aside>
 
-      <ul className="praticar-cores">
-        {cores.map((c) => (
-          <li key={c.nome}>
-            <span className="ponto" style={{ background: c.cor }} />
-            <span className="nome">{c.nome}:</span>
-            <strong>{c.valor}</strong>
-          </li>
-        ))}
-      </ul>
-
       <div className="praticar-imagens">
         <div className="planificacao">
-          <Parcial />
-
-          <label>
-            <input
-              type="checkbox"
-              checked={fixar}
-              onChange={(e) => setFixar(e.target.checked)}
-            />
-            fixar
-          </label>
+          <twisty-player
+            puzzle="skewb"
+            visualization="2D"
+            alg={embaralhamento === "Gerando..." ? "" : embaralhamento}
+            control-panel="none"
+            background="none"
+            style={{ width: "260px", height: "195px" }}
+          />
         </div>
-        <div className="planificacao" >
-        <Embaralhado />
-        </div>
-       </div>
+      </div>
     </div>
   );
 }
