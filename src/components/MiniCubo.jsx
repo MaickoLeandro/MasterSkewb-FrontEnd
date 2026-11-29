@@ -1,16 +1,66 @@
-const CORES_PADRAO = {
-  topo: ["#fff", "#fff", "#fff", "#fff", "#fff"],
-  frenteEsq: ["#43a047", "#43a047", "#43a047", "#43a047", "#43a047"],
-  frenteDir: ["#e53935", "#e53935", "#e53935", "#e53935", "#1e63e9"],
-  esq: ["#f5a623", "#f5a623", "#f5a623", "#f5a623", "#e53935"],
-  dir: ["#1e63e9", "#1e63e9", "#1e63e9", "#1e63e9", "#f5a623"],
-};
+import { createState } from "./utils/stateRank";
 
-function MiniCubo({ cores = CORES_PADRAO }) {
-  const { topo, frenteEsq, frenteDir, esq, dir } = {
-    ...CORES_PADRAO,
-    ...cores,
+const CORES = ["#fff", "#e53935", "#43a047", "#f5a623", "#1e63e9", "#f57c00"];
+
+function convterId(id) {
+  const state = createState(id);
+  const { centers, corners } = state;
+
+  const coresCentros = [];
+  centers.forEach((v) => {
+    coresCentros.push(CORES[v]);
+  });
+
+  const coresCantos = [];
+  corners.forEach((canto) => {
+    canto.forEach((v) => {
+      coresCantos.push(CORES[v]);
+    });
+  });
+
+  const cores = {
+    topo: [
+      coresCantos[6],
+      coresCantos[9],
+      coresCantos[0],
+      coresCantos[3],
+      coresCentros[0],
+    ],
+    frenteEsq: [
+      coresCantos[4],
+      coresCantos[2],
+      coresCantos[19],
+      coresCantos[17],
+      coresCentros[2],
+    ],
+    frenteDir: [
+      coresCantos[1],
+      coresCantos[11],
+      coresCantos[22],
+      coresCantos[20],
+      coresCentros[1],
+    ],
+    esq: [
+      coresCantos[7],
+      coresCantos[5],
+      coresCantos[16],
+      coresCantos[14],
+      coresCentros[5],
+    ],
+    dir: [
+      coresCantos[10],
+      coresCantos[8],
+      coresCantos[13],
+      coresCantos[23],
+      coresCentros[4],
+    ],
   };
+
+  return cores;
+}
+
+function MiniCubo({ id = "0" }) {
+  const { topo, frenteEsq, frenteDir, esq, dir } = convterId(id);
 
   return (
     <svg viewBox="0 0 364 204" width="90" height="50" aria-hidden="true">
