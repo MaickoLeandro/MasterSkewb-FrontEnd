@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import Logo from "../components/Logo.jsx";
-import CuboSkewb from "../components/CuboSkewb.jsx";
+import Logo from "../../components/Logo.jsx";
+import CuboSkewb from "../../components/CuboSkewb.jsx";
 import "./Home.css";
 
 function Home() {
@@ -22,8 +22,8 @@ function Home() {
         <button className="inicio-btn inicio-azul" onClick={() => navigate("/praticar")}>
           Praticar
         </button>
-        <button className="inicio-btn inicio-azul" onClick={() => navigate("/registrar-caso")}>
-          Registrar caso
+        <button className="inicio-btn inicio-azul" onClick={() => navigate("/tutorial")}>
+          Tutorial
         </button>
         <button className="inicio-btn inicio-preto">Sobre</button>
       </nav>

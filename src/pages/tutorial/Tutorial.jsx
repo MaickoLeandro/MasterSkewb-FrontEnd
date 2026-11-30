@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CuboSkewb from "../components/CuboSkewb.jsx";
-import MiniCubo from "../components/MiniCubo.jsx";
+import CuboSkewb from "../../components/CuboSkewb.jsx";
+import MiniCubo from "../../components/MiniCubo.jsx";
 import "./Tutorial.css";
 
 const PASSOS = [

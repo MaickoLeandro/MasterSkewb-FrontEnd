@@ -24,14 +24,16 @@
 .card-alg svg { flex: 1; min-height: 0; width: min(90px, 60%); height: auto; margin: 0.3rem 0; }
 .card-contagem { position: absolute; top: 4px; right: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #6366f1; color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
-.aprender-acoes { display: flex; justify-content: center; gap: 1.2rem; flex-shrink: 0; }
-.aprender-acoes button { border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; color: #fff; font-weight: 800; padding: 0.35rem 1.3rem; font-size: 1.05rem; transition: filter 0.15s; }
-.aprender-acoes button:hover { filter: brightness(1.15); }
+.aprender-acoes { display: flex; justify-content: center; align-items: center; gap: 1.2rem; flex-shrink: 0; }
+.aprender-acoes button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; color: #fff; font-weight: 800; padding: 0.35rem 1.3rem; font-size: 1.05rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); transition: transform 0.15s, filter 0.15s, box-shadow 0.15s; }
+.aprender-acoes button:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+.aprender-acoes button:active { transform: translateY(0); }
+.btn-adicionar-caso { background: linear-gradient(180deg, #7477ff, #5558e6); }
 .btn-exportar { background: #0f90ff; }
 .btn-importar { background: #2fc84a; }
 
 .aprender-paginacao { display: flex; justify-content: center; align-items: center; gap: 2rem; font-weight: 700; font-size: 1.4rem; flex-shrink: 0; }
-.aprender-paginacao button { background: linear-gradient(180deg, #3aa4ff, #0f7fe8); color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; font-weight: 800; font-size: 1.4rem; padding: 0.25rem 1.3rem; transition: filter 0.15s; }
+.aprender-paginacao button { background: linear-gradient(180deg, #3aa4ff, #0f7fe8); color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; font-weight: 800; font-size: 1.4rem; padding: 0.25rem 1.3rem; cursor: pointer; transition: filter 0.15s; }
 .aprender-paginacao button:hover:not(:disabled) { filter: brightness(1.12); }
 .aprender-paginacao button:disabled { opacity: 0.35; cursor: not-allowed; }
 

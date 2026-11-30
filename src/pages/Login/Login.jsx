@@ -1,8 +1,8 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Logo from "../components/Logo.jsx";
-import CuboSkewb from "../components/CuboSkewb.jsx";
+import Logo from "../../components/Logo.jsx";
+import CuboSkewb from "../../components/CuboSkewb.jsx";
+import { autenticarUsuario } from "../../services/authService.js";
 
 function Login({ onLogin }) {
   const navigate = useNavigate();
@@ -10,8 +10,9 @@ function Login({ onLogin }) {
   const [senha, setSenha] = useState("");
   const [lembrar, setLembrar] = useState(false);
   const [erro, setErro] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (usuario.trim() === "" || senha.trim() === "") {
@@ -24,9 +25,27 @@ function Login({ onLogin }) {
       return;
     }
 
-    setErro("");
-    onLogin();
-    navigate("/home");
+    try {
+      setErro("");
+      setCarregando(true);
+
+      const dados = await autenticarUsuario(usuario, senha);
+
+      if (!lembrar && dados.token) {
+        sessionStorage.setItem("token", dados.token);
+        localStorage.removeItem("token");
+      }
+
+      if (onLogin) {
+        onLogin(dados);
+      }
+
+      navigate("/home");
+    } catch (err) {
+      setErro(err.message || "Não foi possível realizar o login.");
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -42,6 +61,7 @@ function Login({ onLogin }) {
             value={usuario}
             onChange={(e) => setUsuario(e.target.value)}
             autoComplete="username"
+            disabled={carregando}
           />
 
           <label htmlFor="senha">Senha:</label>
@@ -52,6 +72,7 @@ function Login({ onLogin }) {
             onChange={(e) => setSenha(e.target.value)}
             autoComplete="current-password"
             minLength={6}
+            disabled={carregando}
           />
 
           <div className="login-opcoes">
@@ -60,6 +81,7 @@ function Login({ onLogin }) {
                 type="checkbox"
                 checked={lembrar}
                 onChange={(e) => setLembrar(e.target.checked)}
+                disabled={carregando}
               />
               Lembrar de mim
             </label>
@@ -68,8 +90,8 @@ function Login({ onLogin }) {
 
           {erro && <p className="erro" role="alert">{erro}</p>}
 
-          <button type="submit" className="btn-entrar">
-            Entrar
+          <button type="submit" className="btn-entrar" disabled={carregando}>
+            {carregando ? "Entrando..." : "Entrar"}
           </button>
         </form>
       </section>
