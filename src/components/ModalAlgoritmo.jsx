@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import MiniCubo from "./MiniCubo.jsx";
-import { buscarAlgoritmosPorCaso } from "../services/algorithmService.js";
-import { obterHandleUsuario } from "../services/authService.js";
+import {
+  buscarAlgoritmosPorCaso,
+  excluirAlgoritmo,
+} from "../services/algorithmService.js";
+import { obterHandleUsuario, eAdmin } from "../services/authService.js";
 import "./ModalAlgoritmo.css";
 
 const MOVIMENTOS = [
@@ -42,11 +45,13 @@ function extrairLista(dados) {
   return [];
 }
 
-function ModalAlgoritmo({ metodoId, algoritmo, onFechar, onSalvar }) {
+function ModalAlgoritmo({ metodoId, algoritmo, onFechar, onSalvar, onExcluir }) {
+  const admin = eAdmin();
   const [variantes, setVariantes] = useState(algoritmo.variantes || []);
   const [novo, setNovo] = useState([]);
   const [carregando, setCarregando] = useState(false);
   const [salvando, setSalvando] = useState(false);
+  const [excluindoId, setExcluindoId] = useState(null);
   const [erro, setErro] = useState(null);
 
   useEffect(() => {
@@ -115,6 +120,31 @@ function ModalAlgoritmo({ metodoId, algoritmo, onFechar, onSalvar }) {
     }
   }
 
+  async function excluir(variante) {
+    if (!variante?.id || excluindoId) return;
+
+    const confirmar = window.confirm(
+      `Deseja excluir o algoritmo "${variante.sequencia}"?`
+    );
+    if (!confirmar) return;
+
+    try {
+      setExcluindoId(variante.id);
+      setErro(null);
+
+      await excluirAlgoritmo(metodoId, algoritmo.id, variante.id);
+
+      setVariantes((atual) => atual.filter((item) => item.id !== variante.id));
+      if (onExcluir) {
+        onExcluir(variante.id);
+      }
+    } catch (err) {
+      setErro(err.message || "Erro ao excluir algoritmo.");
+    } finally {
+      setExcluindoId(null);
+    }
+  }
+
   const stateId = String(
     algoritmo.stateId?.stateId || algoritmo.stateId || algoritmo.id || ""
   );
@@ -156,8 +186,36 @@ function ModalAlgoritmo({ metodoId, algoritmo, onFechar, onSalvar }) {
           <ul className="modal-lista">
             {variantes.map((v, i) => (
               <li key={v.id || i}>
-                <span>{v.sequencia}</span>
-                <span>{v.autor}</span>
+                <span className="modal-seq">{v.sequencia}</span>
+                <span className="modal-autor">{v.autor}</span>
+                {admin && v.id && (
+                  <button
+                    type="button"
+                    className="modal-excluir"
+                    title="Excluir algoritmo"
+                    aria-label={`Excluir algoritmo ${v.sequencia}`}
+                    disabled={excluindoId === v.id}
+                    onClick={() => excluir(v)}
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                  </button>
+                )}
               </li>
             ))}
           </ul>

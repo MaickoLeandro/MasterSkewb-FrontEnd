@@ -43,3 +43,17 @@ export async function cadastrarCaso(methodId, { stateId, name, category }) {
 
   return await lerJsonSeguro(resposta);
 }
+
+export async function excluirCaso(metodoId, casoId) {
+  const resposta = await fetch(
+    `${BASE_URL}/metodos/${metodoId}/casos/${casoId}`,
+    {
+      method: "DELETE",
+      headers: getHeaders(true),
+    }
+  );
+
+  if (!resposta.ok) {
+    await tratarErroResposta(resposta, "Erro ao excluir caso");
+  }
+}

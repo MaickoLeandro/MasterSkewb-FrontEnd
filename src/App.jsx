@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Login from "./pages/login/Login.jsx";
+import Login from "./pages/Login/Login.jsx";
 import Cadastro from "./pages/cadastro/Cadastro.jsx";
 import Home from "./pages/home/Home.jsx";
 import Aprender from "./pages/Aprender/Aprender.jsx";

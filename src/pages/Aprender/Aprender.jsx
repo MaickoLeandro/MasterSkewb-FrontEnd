@@ -4,7 +4,10 @@ import MiniCubo from "../../components/MiniCubo.jsx";
 import CuboSkewb from "../../components/CuboSkewb.jsx";
 import ModalAlgoritmo from "../../components/ModalAlgoritmo.jsx";
 import { buscarMetodos } from "../../services/methodService.js";
-import { buscarCasosPorMetodo } from "../../services/caseService.js";
+import {
+  buscarCasosPorMetodo,
+  excluirCaso,
+} from "../../services/caseService.js";
 import { cadastrarAlgoritmo } from "../../services/algorithmService.js";
 import { obterHandleUsuario, eAdmin } from "../../services/authService.js";
 import "./Aprender.css";
@@ -26,6 +29,7 @@ function Aprender() {
   const [pagina, setPagina] = useState(1);
   const [lista, setLista] = useState([]);
   const [selecionadoId, setSelecionadoId] = useState(null);
+  const [excluindoId, setExcluindoId] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
@@ -120,7 +124,8 @@ function Aprender() {
       : lista.filter((c) => c.categoria === categoria);
 
   const totalPaginas = Math.max(1, Math.ceil(listaFiltrada.length / POR_PAGINA));
-  const inicio = (pagina - 1) * POR_PAGINA;
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const inicio = (paginaAtual - 1) * POR_PAGINA;
   const visiveis = listaFiltrada.slice(inicio, inicio + POR_PAGINA);
   const selecionado = lista.find((a) => a.id === selecionadoId);
 
@@ -133,6 +138,8 @@ function Aprender() {
       autor: criado?.autor || criado?.author || obterHandleUsuario(),
     };
 
+    
+
     setLista((listaAtual) =>
       listaAtual.map((a) =>
         a.id === selecionadoId
@@ -142,6 +149,44 @@ function Aprender() {
     );
 
     return novaVariante;
+  }
+
+  function removerAlgoritmo(algoritmoId) {
+    setLista((listaAtual) =>
+      listaAtual.map((a) =>
+        a.id === selecionadoId
+          ? {
+              ...a,
+              variantes: a.variantes.filter((v) => v.id !== algoritmoId),
+            }
+          : a
+      )
+    );
+  }
+
+  async function handleExcluirCaso(e, caso) {
+    e.stopPropagation();
+    if (excluindoId !== null) return;
+
+    const confirmar = window.confirm(
+      `Tem certeza que deseja excluir o caso "${caso.nome}"?`
+    );
+    if (!confirmar) return;
+
+    try {
+      setExcluindoId(caso.id);
+      setErro(null);
+      await excluirCaso(metodoId, caso.id);
+
+      setLista((listaAtual) => listaAtual.filter((c) => c.id !== caso.id));
+      if (selecionadoId === caso.id) {
+        setSelecionadoId(null);
+      }
+    } catch (err) {
+      setErro(err.message || "Não foi possível excluir o caso.");
+    } finally {
+      setExcluindoId(null);
+    }
   }
 
   return (
@@ -211,6 +256,35 @@ function Aprender() {
                   if (e.key === "Enter") setSelecionadoId(alg.id);
                 }}
               >
+                {admin && (
+                  <button
+                    type="button"
+                    className="card-excluir"
+                    title={`Excluir caso ${alg.nome}`}
+                    aria-label={`Excluir caso ${alg.nome}`}
+                    disabled={excluindoId === alg.id}
+                    onClick={(e) => handleExcluirCaso(e, alg)}
+                  >
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                  </button>
+                )}
+
                 <h3>{alg.nome}</h3>
                 <span
                   className="card-contagem"
@@ -251,15 +325,18 @@ function Aprender() {
         </div>
 
         <nav className="aprender-paginacao">
-          <button disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>
+          <button
+            disabled={paginaAtual === 1}
+            onClick={() => setPagina(paginaAtual - 1)}
+          >
             &lt; Anterior
           </button>
           <span>
-            Página {pagina} de {totalPaginas}
+            Página {paginaAtual} de {totalPaginas}
           </span>
           <button
-            disabled={pagina === totalPaginas}
-            onClick={() => setPagina(pagina + 1)}
+            disabled={paginaAtual === totalPaginas}
+            onClick={() => setPagina(paginaAtual + 1)}
           >
             Proximo &gt;
           </button>
@@ -272,6 +349,7 @@ function Aprender() {
           algoritmo={selecionado}
           onFechar={() => setSelecionadoId(null)}
           onSalvar={salvarAlgoritmo}
+          onExcluir={removerAlgoritmo}
         />
       )}
     </div>

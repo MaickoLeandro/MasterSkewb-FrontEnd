@@ -133,11 +133,13 @@ export async function cadastrarUsuario(dadosOuNome, emailArg, passwordArg) {
           name: { name: dadosOuNome.name ?? dadosOuNome.nome },
           email: { email: dadosOuNome.email },
           password: { password: dadosOuNome.password ?? dadosOuNome.senha },
+          role: dadosOuNome.role || 'USER',
         }
       : {
           name: { name: dadosOuNome },
           email: { email: emailArg },
           password: { password: passwordArg },
+          role: 'USER',
         };
 
   const resposta = await fetch(`${BASE_URL}/auth/register`, {

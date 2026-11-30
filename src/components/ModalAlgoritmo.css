@@ -27,4 +27,51 @@
   from { opacity: 0; transform: scale(0.96) translateY(8px); }
   to { opacity: 1; transform: none; }
 }
+
+.modal .modal-lista li {
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.modal .modal-lista .modal-seq {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.modal .modal-lista .modal-autor {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.modal .modal-lista .modal-excluir {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  max-width: 22px;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid #fca5a5;
+  background: #fee2e2;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal .modal-lista .modal-excluir:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.modal .modal-lista .modal-excluir:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) { .modal { animation: none; } }
