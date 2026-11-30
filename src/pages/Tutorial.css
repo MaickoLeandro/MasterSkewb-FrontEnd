@@ -1,0 +1,367 @@
+.tutorial {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 30%, #303030 0%, #262626 55%, #1e1e1e 100%);
+}
+
+.tutorial-lateral {
+  background: #303030;
+  border-right: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.tutorial-marca {
+  background: #6366f1;
+  height: 93px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tutorial-marca .cubo {
+  width: 40px;
+  height: auto;
+}
+
+.tutorial-lateral h2 {
+  color: #8a8a8a;
+  font-size: 1.25rem;
+  padding: 1.2rem 1rem 0.6rem;
+}
+
+.tutorial-lateral ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tutorial-lateral li button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-left: 4px solid transparent;
+  color: #ddd;
+  font-size: 1.05rem;
+  padding: 0.65rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tutorial-lateral li button:hover {
+  background: #3a3a3a;
+}
+
+.tutorial-lateral li button.ativo {
+  background: #3d3d4f;
+  border-left-color: #6366f1;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tutorial-lateral .voltar {
+  margin-top: auto;
+  background: none;
+  border: none;
+  border-top: 1px solid #444;
+  color: #ddd;
+  font-size: 1.3rem;
+  text-align: left;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tutorial-lateral .voltar:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.tutorial-conteudo {
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.8rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tutorial-cabecalho {
+  background: linear-gradient(90deg, #35306f, #2c2a5c);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.tutorial-cabecalho p {
+  color: #a5b4fc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.tutorial-cabecalho h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.tutorial-cabecalho span {
+  color: #e0e7ff;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.tutorial-cubo-hero .cubo {
+  width: 82px;
+  height: auto;
+}
+
+.tutorial-card {
+  background: #2b2b33;
+  border: 1px solid #3f3f4e;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  scroll-margin-top: 1.2rem;
+}
+
+.tutorial-etapa {
+  display: inline-block;
+  background: #6366f1;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.tutorial-card-texto h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.tutorial-card-texto p {
+  color: #d4d4d8;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+}
+
+.tutorial-lista-movimentos,
+.tutorial-passos-lista {
+  padding-left: 1.25rem;
+  color: #e4e4e7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.tutorial-card-texto code {
+  background: #1e1e26;
+  border: 1px solid #4c4d6b;
+  color: #a5b4fc;
+  padding: 0.12rem 0.45rem;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.tutorial-alg-destaque {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.tutorial-alg-destaque span {
+  background: #45426b;
+  border: 1px solid #818cf8;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+}
+
+.tutorial-dica {
+  background: rgba(16, 185, 129, 0.12);
+  border-left: 4px solid #10b981;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: #d1fae5;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.tutorial-card-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.tutorial-minicubo-box {
+  background: #fdeeea;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.tutorial-minicubo-box svg {
+  width: 140px;
+  height: auto;
+}
+
+.tutorial-svg-notacao {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.tutorial-legenda {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.tutorial-dicas-finais {
+  background: #2b2b33;
+  border: 1px solid #3f3f4e;
+  border-radius: 12px;
+  padding: 1.5rem;
+  scroll-margin-top: 1.2rem;
+}
+
+.tutorial-dicas-finais h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tutorial-grid-dicas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.dica-box {
+  background: #23232b;
+  border: 1px solid #3e3e52;
+  border-radius: 10px;
+  padding: 1.1rem;
+}
+
+.dica-box h3 {
+  color: #a5b4fc;
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.dica-box p {
+  color: #d4d4d8;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tutorial-cta {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-ir-aprender {
+  background: linear-gradient(180deg, #7477ff, #5558e6);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: 0.65rem 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-ir-aprender:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+@media (max-width: 900px) {
+  .tutorial {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-lateral {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: none;
+  }
+
+  .tutorial-marca {
+    height: 70px;
+    padding: 0 1rem;
+  }
+
+  .tutorial-lateral h2 {
+    display: none;
+  }
+
+  .tutorial-lateral ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tutorial-lateral li button {
+    border-left: none;
+    border-bottom: 4px solid transparent;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .tutorial-lateral li button.ativo {
+    border-bottom-color: #6366f1;
+  }
+
+  .tutorial-lateral .voltar {
+    margin: 0 0 0 auto;
+    border-top: none;
+  }
+
+  .tutorial-card {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-grid-dicas {
+    grid-template-columns: 1fr;
+  }
+}
