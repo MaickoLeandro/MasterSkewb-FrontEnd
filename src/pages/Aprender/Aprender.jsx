@@ -20,12 +20,20 @@ function extrairLista(dados) {
   return [];
 }
 
+function normalizarTexto(texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 function Aprender() {
   const navigate = useNavigate();
   const admin = eAdmin();
   const [metodos, setMetodos] = useState([]);
   const [metodoId, setMetodoId] = useState(null);
   const [categoria, setCategoria] = useState("Todas");
+  const [busca, setBusca] = useState("");
   const [pagina, setPagina] = useState(1);
   const [lista, setLista] = useState([]);
   const [selecionadoId, setSelecionadoId] = useState(null);
@@ -99,6 +107,7 @@ function Aprender() {
 
         setLista(casosFormatados);
         setCategoria("Todas");
+        setBusca("");
         setPagina(1);
       } catch (err) {
         if (err.name !== "AbortError") {
@@ -118,10 +127,14 @@ function Aprender() {
     ...new Set(lista.map((c) => c.categoria).filter(Boolean)),
   ];
 
-  const listaFiltrada =
-    categoria === "Todas"
-      ? lista
-      : lista.filter((c) => c.categoria === categoria);
+  const termoBusca = normalizarTexto(busca.trim());
+
+  const listaFiltrada = lista.filter((c) => {
+    const bateCategoria = categoria === "Todas" || c.categoria === categoria;
+    const bateNome =
+      !termoBusca || normalizarTexto(c.nome).includes(termoBusca);
+    return bateCategoria && bateNome;
+  });
 
   const totalPaginas = Math.max(1, Math.ceil(listaFiltrada.length / POR_PAGINA));
   const paginaAtual = Math.min(pagina, totalPaginas);
@@ -137,8 +150,6 @@ function Aprender() {
       sequencia: criado?.moves?.moves || criado?.moves || sequencia,
       autor: criado?.autor || criado?.author || obterHandleUsuario(),
     };
-
-    
 
     setLista((listaAtual) =>
       listaAtual.map((a) =>
@@ -216,21 +227,64 @@ function Aprender() {
 
       <main className="aprender-conteudo">
         <header className="aprender-categoria">
-          <label htmlFor="categoria">Categoria:</label>
-          <select
-            id="categoria"
-            value={categoria}
-            onChange={(e) => {
-              setCategoria(e.target.value);
-              setPagina(1);
-            }}
-          >
-            {categoriasDisponiveis.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <div className="aprender-filtro-grupo">
+            <label htmlFor="categoria">Categoria:</label>
+            <select
+              id="categoria"
+              value={categoria}
+              onChange={(e) => {
+                setCategoria(e.target.value);
+                setPagina(1);
+              }}
+            >
+              {categoriasDisponiveis.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="aprender-busca">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Pesquisar caso pelo nome..."
+              aria-label="Pesquisar caso pelo nome"
+              value={busca}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                setPagina(1);
+              }}
+            />
+            {busca && (
+              <button
+                type="button"
+                className="aprender-busca-limpar"
+                title="Limpar pesquisa"
+                aria-label="Limpar pesquisa"
+                onClick={() => {
+                  setBusca("");
+                  setPagina(1);
+                }}
+              >
+                &times;
+              </button>
+            )}
+          </div>
         </header>
 
         {erro && (
@@ -242,7 +296,11 @@ function Aprender() {
         {carregando ? (
           <p>Carregando casos...</p>
         ) : visiveis.length === 0 ? (
-          <p>Nenhum caso encontrado para este método.</p>
+          <p>
+            {lista.length === 0
+              ? "Nenhum caso encontrado para este método."
+              : "Nenhum caso encontrado com os filtros aplicados."}
+          </p>
         ) : (
           <section className="aprender-grade">
             {visiveis.map((alg) => (

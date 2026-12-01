@@ -81,7 +81,7 @@ function ModalAlgoritmo({ metodoId, algoritmo, onFechar, onSalvar, onExcluir }) 
         const formatados = listaBruta.map((alg) => ({
           id: alg.id,
           sequencia: alg.sequencia || alg.moves?.moves || alg.moves || "",
-          autor: alg.autor || alg.author || "@comunidade",
+          autor: alg.autor || alg.author || alg.userName || "@comunidade",
         }));
 
         setVariantes(formatados);
