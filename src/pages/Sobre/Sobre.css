@@ -1,0 +1,243 @@
+.sobre {
+  min-height: 100vh;
+  background: #18181f;
+  color: #f4f4f6;
+  display: flex;
+  flex-direction: column;
+}
+
+.sobre-topo {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sobre-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sobre-marca .cubo {
+  width: 38px;
+  height: auto;
+}
+
+.sobre-marca .logo {
+  font-size: 1.85rem;
+}
+
+.sobre-voltar {
+  background: #2a2a36;
+  color: #e4e4e7;
+  border: 1px solid #3f3f50;
+  border-radius: 10px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sobre-voltar:hover {
+  background: #363646;
+  border-color: #55556b;
+  color: #fff;
+}
+
+.sobre-conteudo {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sobre-hero {
+  background: linear-gradient(135deg, #2b2957 0%, #22222c 100%);
+  border: 1px solid #43417a;
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.sobre-badge {
+  display: inline-block;
+  background: rgba(165, 180, 252, 0.16);
+  color: #a5b4fc;
+  border: 1px solid rgba(165, 180, 252, 0.35);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.sobre-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.sobre-hero p {
+  color: #d4d4d8;
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.sobre-secao h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.sobre-grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.sobre-card {
+  background: #24242e;
+  border: 1px solid #373746;
+  border-radius: 14px;
+  padding: 1.4rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sobre-card:hover {
+  border-color: #545470;
+  transform: translateY(-2px);
+}
+
+.sobre-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 0.45rem;
+}
+
+.sobre-card p {
+  color: #d4d4d8;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.sobre-tech-lista {
+  background: #24242e;
+  border: 1px solid #373746;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sobre-tech-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.sobre-tech-tag {
+  flex-shrink: 0;
+  min-width: 96px;
+  text-align: center;
+  background: #18181f;
+  border: 1px solid #3f3f52;
+  color: #a5b4fc;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.sobre-tech-item p {
+  color: #d4d4d8;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.sobre-rodape {
+  background: #22222b;
+  border: 1px solid #373746;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.sobre-rodape h3 {
+  font-size: 1.12rem;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.sobre-rodape p {
+  color: #b4b4c0;
+  font-size: 0.94rem;
+}
+
+.sobre-rodape-acoes {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sobre-btn-primario,
+.sobre-btn-secundario {
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.sobre-btn-primario {
+  background: linear-gradient(180deg, #3aa4ff 0%, #0f7fe8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.sobre-btn-secundario {
+  background: #2e2e3a;
+  border: 1px solid #454557;
+  color: #f4f4f6;
+}
+
+.sobre-btn-primario:hover,
+.sobre-btn-secundario:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+  .sobre-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-tech-item {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .sobre-hero {
+    padding: 1.5rem;
+  }
+
+  .sobre-hero h1 {
+    font-size: 1.65rem;
+  }
+}

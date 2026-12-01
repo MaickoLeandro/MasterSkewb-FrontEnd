@@ -1,12 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login/Login.jsx";
 import Cadastro from "./pages/cadastro/Cadastro.jsx";
-import Home from "./pages/home/Home.jsx";
+import Home from "./pages/Home/Home.jsx";
 import Aprender from "./pages/Aprender/Aprender.jsx";
 import Praticar from "./pages/Praticar/Praticar.jsx";
 import Tutorial from "./pages/tutorial/Tutorial.jsx";
 import RegistrarCaso from "./pages/RegistrarCaso/RegistrarCaso.jsx";
 import { eAdmin } from "./services/authService.js";
+import Sobre from "./pages/Sobre/Sobre.jsx";
 
 function estaAutenticado() {
   return Boolean(
@@ -81,6 +82,8 @@ function App() {
         path="*"
         element={<Navigate to={estaAutenticado() ? "/home" : "/"} replace />}
       />
+
+      <Route path="/sobre" element={<Sobre />} />
     </Routes>
   );
 }
